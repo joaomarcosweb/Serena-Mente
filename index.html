@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dra. Helena Prado | Psicóloga Clínica</title>
+    <meta name="description" content="Psicologia Clínica com Dra. Helena Prado. Terapia Cognitivo-Comportamental em Belo Horizonte.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            light: '#E8F3F1', // Fundo suave
+                            main: '#6B9080',  // Verde Sálvia
+                            dark: '#4A665A',  // Verde Escuro
+                            accent: '#F6BD60', // Toque quente
+                            text: '#2C3E50',  // Texto escuro
+                            beige: '#F7F5F2'  // Areia
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Lato', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos personalizados para esconder a barra de rolagem no slider mas manter funcionalidade */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        /* Animação suave para os cards de serviço */
+        .service-card {
+            transition: all 0.3s ease;
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Efeito de Zoom na Galeria */
+        .gallery-img {
+            transition: transform 0.5s ease;
+        }
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="bg-brand-light text-brand-text font-sans antialiased">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full bg-white/90 backdrop-blur-md shadow-sm z-50 transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="font-serif text-2xl font-bold text-brand-dark flex items-center gap-2">
+                <i class="fa-solid fa-leaf text-brand-main"></i> Serena Mente
+            </a>
+            
+            <div class="hidden md:flex items-center gap-8 text-brand-text">
+                <a href="#sobre" class="hover:text-brand-main transition">Sobre</a>
+                <a href="#servicos" class="hover:text-brand-main transition">Serviços</a>
+                <a href="#espaco" class="hover:text-brand-main transition">O Espaço</a>
+                <a href="#contato" class="bg-brand-main text-white px-5 py-2 rounded-full hover:bg-brand-dark transition shadow-md">Agendar Sessão</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-brand-dark text-2xl" onclick="toggleMenu()">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t p-4 flex flex-col gap-4 text-center shadow-lg">
+            <a href="#sobre" onclick="toggleMenu()" class="block py-2">Sobre</a>
+            <a href="#servicos" onclick="toggleMenu()" class="block py-2">Serviços</a>
+            <a href="#espaco" onclick="toggleMenu()" class="block py-2">O Espaço</a>
+            <a href="#contato" onclick="toggleMenu()" class="text-brand-main font-bold py-2">Agendar Sessão</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative pt-32 pb-20 md:pt-48 md:pb-32 bg-brand-beige overflow-hidden">
+        <!-- Abstract Decoration Background -->
+        <div class="absolute top-0 right-0 w-1/3 h-full bg-brand-main/5 rounded-l-full blur-3xl -z-10"></div>
+        <div class="absolute bottom-0 left-0 w-1/3 h-1/2 bg-brand-accent/10 rounded-r-full blur-3xl -z-10"></div>
+
+        <div class="container mx-auto px-6 text-center max-w-4xl">
+            <div class="flex justify-center gap-6 mb-6 text-brand-main opacity-80 animate-fade-in-up">
+                <i class="fa-solid fa-heart text-2xl" title="Acolhimento"></i>
+                <i class="fa-solid fa-brain text-2xl" title="Ciência"></i>
+                <i class="fa-solid fa-spa text-2xl" title="Equilíbrio"></i>
+            </div>
+            
+            <h1 class="font-serif text-4xl md:text-6xl font-bold text-brand-dark mb-6 leading-tight">
+                Transforme sua relação <br> consigo mesmo.
+            </h1>
+            
+            <p class="text-lg md:text-xl text-gray-600 mb-8 max-w-2xl mx-auto leading-relaxed">
+                Viva com mais clareza emocional. <br>
+                Apoio psicológico baseado em ciência, acolhimento e evolução real.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#contato" class="bg-brand-main text-white px-8 py-3 rounded-full text-lg font-semibold hover:bg-brand-dark transition shadow-lg transform hover:-translate-y-1">
+                    Agendar Sessão
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sobre a Profissional -->
+    <section id="sobre" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <!-- Imagem -->
+                <div class="w-full md:w-1/2 relative">
+                    <div class="absolute inset-0 bg-brand-main rounded-2xl transform translate-x-3 translate-y-3"></div>
+                    <!-- Placeholder Image for Doctor -->
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         alt="Dra. Helena Prado" 
+                         class="relative w-full h-[500px] object-cover rounded-2xl shadow-xl grayscale-[10%] hover:grayscale-0 transition duration-500">
+                </div>
+
+                <!-- Conteúdo -->
+                <div class="w-full md:w-1/2">
+                    <span class="text-brand-main font-bold tracking-widest text-sm uppercase mb-2 block">Sobre a Profissional</span>
+                    <h2 class="font-serif text-3xl md:text-4xl font-bold text-brand-dark mb-4">Dra. Helena Prado</h2>
+                    
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Psicóloga com especialização em Terapia Cognitivo-Comportamental e mais de 8 anos ajudando pessoas a lidarem com ansiedade, autoestima, relacionamentos e conflitos internos.
+                    </p>
+
+                    <blockquote class="border-l-4 border-brand-accent pl-4 italic text-gray-700 mb-8 bg-brand-light/30 py-4 pr-4 rounded-r-lg">
+                        “Cada pessoa carrega uma história única. Meu trabalho é ajudar você a entender a sua e transformar o que dói em força.”
+                    </blockquote>
+
+                    <h3 class="font-serif text-xl font-bold text-brand-dark mb-4">Diferenciais</h3>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-check text-brand-main"></i>
+                            <span>Abordagem humanizada</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-check text-brand-main"></i>
+                            <span>Terapia baseada em evidências</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-check text-brand-main"></i>
+                            <span>Atendimento presencial e online</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-check text-brand-main"></i>
+                            <span>Espaço seguro e sem julgamentos</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Serviços -->
+    <section id="servicos" class="py-20 bg-brand-beige">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="font-serif text-3xl md:text-4xl font-bold text-brand-dark">Serviços Oferecidos</h2>
+                <p class="text-gray-600 mt-2">Caminhos para o seu bem-estar</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Terapia Individual -->
+                <div class="service-card bg-white p-8 rounded-2xl shadow-sm border border-transparent hover:border-brand-main/20 group cursor-pointer relative overflow-hidden" onclick="void(0)">
+                    <div class="w-14 h-14 bg-brand-light rounded-full flex items-center justify-center text-brand-main text-2xl mb-6 group-hover:bg-brand-main group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-brand-dark mb-3">Terapia Individual</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed md:opacity-70 md:group-hover:opacity-100 transition-opacity">
+                        Sessões estruturadas para ansiedade, autoestima, estresse, traumas leves e autoconhecimento.
+                    </p>
+                </div>
+
+                <!-- Terapia de Casais -->
+                <div class="service-card bg-white p-8 rounded-2xl shadow-sm border border-transparent hover:border-brand-main/20 group cursor-pointer" onclick="void(0)">
+                    <div class="w-14 h-14 bg-brand-light rounded-full flex items-center justify-center text-brand-main text-2xl mb-6 group-hover:bg-brand-main group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-brand-dark mb-3">Terapia de Casais</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed md:opacity-70 md:group-hover:opacity-100 transition-opacity">
+                        Reconstrução do diálogo, fortalecimento emocional e melhoria da convivência.
+                    </p>
+                </div>
+
+                <!-- Psicoterapia para Adolescentes -->
+                <div class="service-card bg-white p-8 rounded-2xl shadow-sm border border-transparent hover:border-brand-main/20 group cursor-pointer" onclick="void(0)">
+                    <div class="w-14 h-14 bg-brand-light rounded-full flex items-center justify-center text-brand-main text-2xl mb-6 group-hover:bg-brand-main group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-user-graduate"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-brand-dark mb-3">Adolescentes</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed md:opacity-70 md:group-hover:opacity-100 transition-opacity">
+                        Apoio especializado para autoestima, ansiedade escolar e relação familiar.
+                    </p>
+                </div>
+
+                <!-- Acompanhamento Contínuo -->
+                <div class="service-card bg-white p-8 rounded-2xl shadow-sm border border-transparent hover:border-brand-main/20 group cursor-pointer" onclick="void(0)">
+                    <div class="w-14 h-14 bg-brand-light rounded-full flex items-center justify-center text-brand-main text-2xl mb-6 group-hover:bg-brand-main group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-seedling"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-brand-dark mb-3">Acompanhamento</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed md:opacity-70 md:group-hover:opacity-100 transition-opacity">
+                        Plano mensal com encontros regulares e suporte para mudanças profundas.
+                    </p>
+                </div>
+
+                <!-- Terapia Online -->
+                <div class="service-card bg-white p-8 rounded-2xl shadow-sm border border-transparent hover:border-brand-main/20 group cursor-pointer" onclick="void(0)">
+                    <div class="w-14 h-14 bg-brand-light rounded-full flex items-center justify-center text-brand-main text-2xl mb-6 group-hover:bg-brand-main group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-laptop-medical"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-brand-dark mb-3">Terapia Online</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed md:opacity-70 md:group-hover:opacity-100 transition-opacity">
+                        Atendimento flexível e seguro pela plataforma da clínica, no conforto da sua casa.
+                    </p>
+                </div>
+
+                <!-- CTA Card -->
+                <div class="bg-brand-main p-8 rounded-2xl shadow-md flex flex-col justify-center items-center text-center text-white">
+                    <h3 class="font-serif text-2xl font-bold mb-4">Está pronto?</h3>
+                    <p class="mb-6 opacity-90">Dê o primeiro passo hoje.</p>
+                    <a href="#contato" class="bg-white text-brand-main px-6 py-2 rounded-full font-bold hover:bg-brand-light transition w-full">Ver todos os serviços</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Áreas de Atuação -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="font-serif text-3xl font-bold text-brand-dark mb-10 text-center">Áreas de Atuação</h2>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+                <div class="flex flex-col items-center p-6 bg-gray-50 rounded-lg hover:bg-brand-light transition text-center group">
+                    <i class="fa-solid fa-cloud-rain text-brand-main text-2xl mb-3 group-hover:scale-110 transition"></i>
+                    <span class="font-medium text-gray-700">Ansiedade</span>
+                </div>
+                <div class="flex flex-col items-center p-6 bg-gray-50 rounded-lg hover:bg-brand-light transition text-center group">
+                    <i class="fa-regular fa-face-sad-tear text-brand-main text-2xl mb-3 group-hover:scale-110 transition"></i>
+                    <span class="font-medium text-gray-700">Depressão Leve</span>
+                </div>
+                <div class="flex flex-col items-center p-6 bg-gray-50 rounded-lg hover:bg-brand-light transition text-center group">
+                    <i class="fa-solid fa-check-double text-brand-main text-2xl mb-3 group-hover:scale-110 transition"></i>
+                    <span class="font-medium text-gray-700">Perfeccionismo</span>
+                </div>
+                <div class="flex flex-col items-center p-6 bg-gray-50 rounded-lg hover:bg-brand-light transition text-center group">
+                    <i class="fa-solid fa-heart-crack text-brand-main text-2xl mb-3 group-hover:scale-110 transition"></i>
+                    <span class="font-medium text-gray-700">Relacionamentos</span>
+                </div>
+                <div class="flex flex-col items-center p-6 bg-gray-50 rounded-lg hover:bg-brand-light transition text-center group">
+                    <i class="fa-solid fa-comments text-brand-main text-2xl mb-3 group-hover:scale-110 transition"></i>
+                    <span class="font-medium text-gray-700">Comunicação</span>
+                </div>
+                <div class="flex flex-col items-center p-6 bg-gray-50 rounded-lg hover:bg-brand-light transition text-center group">
+                    <i class="fa-solid fa-fingerprint text-brand-main text-2xl mb-3 group-hover:scale-110 transition"></i>
+                    <span class="font-medium text-gray-700">Identidade</span>
+                </div>
+                <div class="flex flex-col items-center p-6 bg-gray-50 rounded-lg hover:bg-brand-light transition text-center group">
+                    <i class="fa-solid fa-arrows-spin text-brand-main text-2xl mb-3 group-hover:scale-110 transition"></i>
+                    <span class="font-medium text-gray-700">Transições</span>
+                </div>
+                <div class="flex flex-col items-center p-6 bg-gray-50 rounded-lg hover:bg-brand-light transition text-center group">
+                    <i class="fa-solid fa-battery-quarter text-brand-main text-2xl mb-3 group-hover:scale-110 transition"></i>
+                    <span class="font-medium text-gray-700">Burnout</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Depoimentos -->
+    <section class="py-20 bg-brand-dark text-white overflow-hidden relative">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <h2 class="font-serif text-3xl font-bold mb-12 text-center">O que dizem os pacientes</h2>
+
+            <!-- Slider Container -->
+            <div class="flex overflow-x-auto hide-scrollbar snap-x snap-mandatory gap-6 pb-4" id="testimonials-slider">
+                
+                <!-- Card 1 -->
+                <div class="snap-center shrink-0 w-full md:w-[400px] bg-white/10 backdrop-blur-sm p-8 rounded-2xl border border-white/10">
+                    <div class="text-brand-accent text-sm mb-4">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-lg italic mb-6">“Aprendi a olhar para mim de um jeito novo. A Helena mudou minha vida.”</p>
+                    <div class="font-bold font-serif">— Marina T.</div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="snap-center shrink-0 w-full md:w-[400px] bg-white/10 backdrop-blur-sm p-8 rounded-2xl border border-white/10">
+                    <div class="text-brand-accent text-sm mb-4">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-lg italic mb-6">“Me ajudou a atravessar um período muito difícil com calma e profissionalismo.”</p>
+                    <div class="font-bold font-serif">— Douglas V.</div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="snap-center shrink-0 w-full md:w-[400px] bg-white/10 backdrop-blur-sm p-8 rounded-2xl border border-white/10">
+                    <div class="text-brand-accent text-sm mb-4">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-lg italic mb-6">“Hoje tenho clareza emocional que achei que nunca teria. Gratidão imensa.”</p>
+                    <div class="font-bold font-serif">— Renata L.</div>
+                </div>
+                
+                <!-- Spacer for right padding on mobile -->
+                <div class="snap-center shrink-0 w-4 md:hidden"></div>
+            </div>
+            
+            <div class="flex justify-center mt-6 gap-2 md:hidden">
+                <div class="w-2 h-2 rounded-full bg-white opacity-50"></div>
+                <div class="w-2 h-2 rounded-full bg-white opacity-100"></div>
+                <div class="w-2 h-2 rounded-full bg-white opacity-50"></div>
+            </div>
+            <p class="text-center text-sm mt-4 opacity-60 md:hidden"><i class="fa-solid fa-arrow-left mr-1"></i> Deslize para ver mais <i class="fa-solid fa-arrow-right ml-1"></i></p>
+        </div>
+    </section>
+
+    <!-- O Espaço (Galeria) -->
+    <section id="espaco" class="py-20 bg-brand-light">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="font-serif text-3xl md:text-4xl font-bold text-brand-dark">O Espaço</h2>
+                <p class="text-gray-600 mt-4 max-w-2xl mx-auto">
+                    Ambiente pensado para acolher: iluminação suave, sala climatizada, decoração minimalista e privacidade total.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Imagem 1: Sala -->
+                <div class="gallery-item relative overflow-hidden rounded-xl h-64 shadow-lg group">
+                    <img src="https://images.unsplash.com/photo-1618220668817-e8c258d92949?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Sala de Atendimento" class="gallery-img w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <span class="text-white font-serif text-lg">Sala de Atendimento</span>
+                    </div>
+                </div>
+
+                <!-- Imagem 2: Recepção -->
+                <div class="gallery-item relative overflow-hidden rounded-xl h-64 shadow-lg group">
+                    <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Recepção" class="gallery-img w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <span class="text-white font-serif text-lg">Recepção</span>
+                    </div>
+                </div>
+
+                <!-- Imagem 3: Detalhes -->
+                <div class="gallery-item relative overflow-hidden rounded-xl h-64 shadow-lg group">
+                    <img src="https://images.unsplash.com/photo-1491924778227-f225b115dd5f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Detalhes" class="gallery-img w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <span class="text-white font-serif text-lg">Área de Espera</span>
+                    </div>
+                </div>
+
+                <!-- Imagem 4: Online -->
+                <div class="gallery-item relative overflow-hidden rounded-xl h-64 shadow-lg group">
+                    <img src="https://images.unsplash.com/photo-1588611910769-633b47cf2f99?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Sessão Online" class="gallery-img w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <span class="text-white font-serif text-lg">Online</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Localização & Contato -->
+    <section id="contato" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row gap-12 shadow-2xl rounded-3xl overflow-hidden bg-white">
+                
+                <!-- Informações e Mapa -->
+                <div class="w-full lg:w-1/2 bg-gray-50 p-8 md:p-12">
+                    <span class="text-brand-main font-bold tracking-widest text-sm uppercase mb-4 block">Localização</span>
+                    <h2 class="font-serif text-3xl font-bold text-brand-dark mb-4">Clínica Serena Mente</h2>
+                    
+                    <div class="flex items-start gap-4 mb-8">
+                        <i class="fa-solid fa-location-dot text-brand-main mt-1 text-xl"></i>
+                        <p class="text-gray-600">
+                            Rua Pernambuco, 1340 <br>
+                            Savassi – Belo Horizonte, MG
+                        </p>
+                    </div>
+
+                    <!-- Fake Map (iframe placeholder styled nicely) -->
+                    <div class="w-full h-64 bg-gray-200 rounded-xl overflow-hidden relative group">
+                        <!-- Simulated Google Map Static -->
+                        <div class="absolute inset-0 bg-[url('https://maps.googleapis.com/maps/api/staticmap?center=Savassi,Belo+Horizonte&zoom=15&size=600x300&sensor=false')] bg-cover bg-center opacity-50 grayscale group-hover:grayscale-0 transition duration-500"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                             <a href="https://maps.google.com" target="_blank" class="bg-white px-4 py-2 rounded shadow text-sm font-bold text-brand-text hover:text-brand-main flex items-center gap-2">
+                                <i class="fa-solid fa-map"></i> Ver no Google Maps
+                             </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CTA Agendamento -->
+                <div class="w-full lg:w-1/2 bg-brand-main p-8 md:p-12 text-white flex flex-col justify-center">
+                    <h2 class="font-serif text-3xl font-bold mb-6">Agende Sua Sessão</h2>
+                    <p class="mb-8 text-brand-light text-lg">Transformar sua vida emocional pode começar hoje.</p>
+
+                    <div class="space-y-4">
+                        <button class="w-full bg-white text-brand-main py-4 rounded-xl font-bold text-lg hover:bg-brand-accent hover:text-white transition shadow-lg flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-whatsapp"></i> Agendar Sessão
+                        </button>
+                        
+                        <button class="w-full bg-transparent border-2 border-white text-white py-4 rounded-xl font-bold text-lg hover:bg-white/10 transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-video"></i> Terapia Online
+                        </button>
+                    </div>
+
+                    <div class="mt-10 pt-8 border-t border-white/20">
+                        <p class="flex items-center gap-3 mb-2">
+                            <i class="fa-solid fa-phone"></i> (31) 3872-4411
+                        </p>
+                        <p class="flex items-center gap-3">
+                            <i class="fa-solid fa-envelope"></i> contato@serenamente.com.br
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-dark text-white/80 py-10">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-center md:text-left">
+                <h4 class="font-serif text-xl font-bold text-white mb-1">Clínica Serena Mente</h4>
+                <p class="text-sm">Psicologia Clínica & Bem-estar</p>
+            </div>
+            
+            <div class="flex gap-6">
+                <a href="#" class="hover:text-brand-accent transition transform hover:scale-110"><i class="fa-brands fa-instagram text-2xl"></i></a>
+                <a href="#" class="hover:text-brand-accent transition transform hover:scale-110"><i class="fa-brands fa-whatsapp text-2xl"></i></a>
+                <a href="#" class="hover:text-brand-accent transition transform hover:scale-110"><i class="fa-regular fa-envelope text-2xl"></i></a>
+            </div>
+
+            <div class="text-sm opacity-60">
+                &copy; 2025 Serena Mente. CRP 04/XXXXX
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Toggle Mobile Menu
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-md');
+                navbar.classList.remove('py-4');
+                navbar.classList.add('py-2');
+            } else {
+                navbar.classList.remove('shadow-md');
+                navbar.classList.remove('py-2');
+                navbar.classList.add('py-4');
+            }
+        });
+    </script>
+</body>
+</html>
